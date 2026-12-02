@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9B2461"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>NATASHA — Personal Career Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#9B2461;--deep:#7A1B4C;--cream:#FCF7E6;--pink:#F2A5D2;--ink:#4A0F2D;--mut:#8a5a72;--bg:#FCF7E6;--card:#fff;--line:#f0d3e2}
+@media(prefers-color-scheme:dark){:root{--bg:#3a0b23;--card:#5a1639;--ink:#FCF7E6;--mut:#e9b9d2;--line:#7a2a52}}
+*{box-sizing:border-box}body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea,select{font:inherit;color:inherit}
+.hide{display:none!important}
+#login{min-height:100vh;background:var(--wine);color:var(--cream);display:flex;align-items:center;justify-content:center;padding:24px}
+.lbox{width:100%;max-width:380px;text-align:center}
+.lbox h1{font-size:38px;font-weight:800;letter-spacing:-.03em;margin:0}.sub{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--pink)}
+.lbox input{width:100%;margin-top:10px;padding:14px;border-radius:14px;border:0;background:var(--cream);color:var(--ink)}
+.btn{border:0;border-radius:99px;padding:12px 20px;font-weight:600;background:var(--wine);color:var(--cream);cursor:pointer}
+.btn.p{background:var(--pink);color:var(--deep)}.btn.s{padding:7px 12px;font-size:12px}
+.lbox .btn{width:100%;margin-top:14px;background:var(--pink);color:var(--deep)}
+.lnk{background:none;border:0;color:var(--cream);text-decoration:underline;margin-top:12px;cursor:pointer}
+.err{color:var(--pink);font-size:13px;min-height:18px;margin-top:8px}
+#app{display:flex;min-height:100vh}
+aside{width:230px;background:var(--wine);color:var(--cream);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+aside h2{margin:0 0 14px 8px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+aside button{background:none;border:0;color:var(--cream);text-align:left;padding:11px 12px;border-radius:12px;font-weight:600;font-size:14px;cursor:pointer}
+aside button.on{background:var(--cream);color:var(--wine)}
+.sp{flex:1}
+main{flex:1;padding:24px;max-width:980px;min-width:0}
+h3{margin:0 0 4px;font-size:24px;font-weight:800;letter-spacing:-.02em}.mut{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.stat b{display:block;font-size:30px;font-weight:800;color:var(--wine)}
+@media(prefers-color-scheme:dark){.stat b{color:var(--pink)}}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:var(--wine);border-radius:9px}
+.nat{background:var(--wine);color:var(--cream);border:0}.nat .mut{color:var(--pink)}
+input.f,textarea.f,select.f{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;margin-top:6px}
+textarea.f{min-height:80px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:120px}.row .btn{flex:0 0 auto}
+.it{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.it .t{flex:1;min-width:0}.it .t small{display:block;color:var(--mut);overflow-wrap:anywhere}
+.tag{border:0;border-radius:99px;padding:5px 11px;background:var(--pink);color:var(--deep);font-size:12px;font-weight:600;cursor:pointer}
+.x{background:none;border:0;font-size:20px;color:var(--wine);cursor:pointer}
+a{color:var(--wine)}@media(prefers-color-scheme:dark){a{color:var(--pink)}}
+.rg{display:grid;grid-template-columns:130px 1fr 34px;gap:8px;align-items:center;margin:8px 0;font-size:13px}.rg input{accent-color:var(--wine)}
+.tp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.cvp{background:#fff;color:#222;padding:28px;border-radius:6px;font-size:13px;line-height:1.5;border:1px solid var(--line)}
+.cvp h1{margin:0;font-size:26px}.cvp h4{margin:14px 0 4px;text-transform:uppercase;font-size:12px;letter-spacing:.12em;border-bottom:2px solid var(--c);color:var(--c)}
+.cvp .hd{margin:-28px -28px 12px;padding:24px 28px}.cvp pre{font:inherit;white-space:pre-wrap;margin:0}
+.chat{max-height:46vh;overflow:auto}.m{padding:9px 13px;border-radius:16px;margin:7px 0;font-size:14px;white-space:pre-wrap;max-width:90%}.m.u{background:var(--pink);color:var(--deep);margin-left:auto}.m.n{background:var(--line)}
+.mw{flex:1;min-width:0}.ab{display:none}#sheet{display:none}
+*{-webkit-tap-highlight-color:transparent}button:active{transform:scale(.97)}
+.card{border-radius:22px;box-shadow:0 2px 10px rgba(122,27,76,.06)}.nat{background:linear-gradient(135deg,#9B2461,#7A1B4C)}
+nav.mb{display:none}
+@media(max-width:760px){aside{display:none}.ab{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:8;background:var(--wine);color:var(--cream);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;border-radius:0 0 22px 22px}.ab b{font-weight:800;letter-spacing:-.02em;font-size:18px}.ab span{margin-left:auto;font-size:13px;color:var(--pink);font-weight:600}
+main{padding:16px 14px calc(96px + env(safe-area-inset-bottom,0px))}h3{font-size:22px}
+nav.mb{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:9}
+nav.mb button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;color:var(--mut);padding:5px 2px;border-radius:16px;font-size:11px;font-weight:600}nav.mb button i{font-style:normal;font-size:21px;line-height:1.1}nav.mb button.on{color:var(--wine);background:var(--pink)}
+#sheet{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--card);border:1px solid var(--line);border-radius:24px;padding:12px;z-index:10;box-shadow:0 8px 30px rgba(0,0,0,.25);grid-template-columns:1fr 1fr;gap:8px}#sheet.open{display:grid}
+#sheet button{background:var(--bg);border:0;border-radius:16px;padding:14px;font-weight:600;font-size:14px;text-align:left}}
+@media print{body *{visibility:hidden}#cvp,#cvp *{visibility:visible}#cvp{position:absolute;left:0;top:0;width:100%;border:0}}
+</style></head><body>
+<section id="login"><div class="lbox"><img src="logo.svg" width="92" alt=""><div class="sub">Personal Career Intelligence</div><h1>NATASHA</h1>
+<p style="font-size:14px">Sua inteligência pessoal. Sua carreira. Suas próximas decisões.</p>
+<input id="lu" placeholder="Usuário" autocomplete="username"><input id="lp" type="password" placeholder="Senha" autocomplete="current-password">
+<input id="ln" placeholder="Seu nome" class="hide"><div class="err" id="le"></div>
+<button class="btn" id="lgo">Entrar</button><button class="lnk" id="lsw">Criar minha conta</button>
+<p style="font-size:11px;opacity:.8">A conta fica salva só neste navegador. É uma trava de privacidade, não segurança de servidor.</p></div></section>
+<div id="app" class="hide"><aside id="sb"></aside><div class="mw"><header class="ab"><img src="logo.svg" width="32" alt=""><b>NATASHA</b><span id="abt"></span></header><main id="mn"></main></div><div id="sheet" class="hide"></div><nav class="mb" id="mb"></nav></div>
+<script>
+var $=function(i){return document.getElementById(i)},U=null,D=null,reg=false;
+var SK=['Portfólio','LinkedIn','Instagram profissional','Redação e copy','Design','Ferramentas (Canva/Adobe)','Inglês','Networking','Currículo','Entrevista'];
+var L={est:{t:'Estágios e vagas',f:[['a','Empresa'],['b','Vaga'],['c','Prazo','date'],['d','Link']],st:['Pesquisando','Candidatei','Entrevista','Aprovada','Não deu']},
+loc:{t:'Locais',f:[['a','Local'],['b','Tipo (agência, empresa, evento…)'],['c','Cidade/bairro'],['d','Observação']],st:['Quero conhecer','Contatei','Visitei']},
+cur:{t:'Cursos',f:[['a','Curso'],['b','Plataforma'],['d','Link']],st:['Quero fazer','Fazendo','Concluído']},
+con:{t:'Concorrentes',f:[['a','Perfil, profissional ou agência'],['b','Ponto forte'],['d','O que posso aprender']],st:['Observando','Analisado']}};
+var CUR=[['Google Skillshop','Google','https://skillshop.withgoogle.com'],['Meta Blueprint','Meta','https://www.facebook.com/business/learn'],['Fundação Bradesco','Escola Virtual','https://www.ev.org.br'],['Sebrae – cursos online','Sebrae','https://sebrae.com.br']];
+function K(u){return 'nat_d_'+u}
+function save(){try{localStorage.setItem(K(U),JSON.stringify(D))}catch(e){}}
+function mk(n){var d={name:n,goals:[],sk:{},lists:{est:[],loc:[],cur:CUR.map(function(c){return{a:c[0],b:c[1],d:c[2],s:0}}),con:[]},cv:{},key:'',log:[]};return d}
+async function hash(p,s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+p));return[].map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function acc(){try{return JSON.parse(localStorage.getItem('nat_acc')||'{}')}catch(e){return{}}}
+$('lsw').onclick=function(){reg=!reg;$('ln').classList.toggle('hide',!reg);$('lgo').textContent=reg?'Criar conta':'Entrar';this.textContent=reg?'Já tenho conta':'Criar minha conta';$('le').textContent=''};
+$('lgo').onclick=async function(){var u=$('lu').value.trim().toLowerCase(),p=$('lp').value,A=acc();
+if(!u||p.length<4){$('le').textContent='Informe usuário e senha (mín. 4 caracteres).';return}
+if(reg){if(A[u]){$('le').textContent='Usuário já existe.';return}var s=Math.random().toString(36).slice(2);A[u]={s:s,h:await hash(p,s)};localStorage.setItem('nat_acc',JSON.stringify(A));localStorage.setItem(K(u),JSON.stringify(mk($('ln').value.trim()||u)))}
+else{if(!A[u]||A[u].h!==await hash(p,A[u].s)){$('le').textContent='Usuário ou senha incorretos.';return}}
+U=u;try{D=JSON.parse(localStorage.getItem(K(u)))}catch(e){}D=D||mk(u);sessionStorage.setItem('nat_s',u);start()};
+$('lp').onkeydown=function(e){if(e.key==='Enter')$('lgo').click()};
+var TB=[['dash','Dashboard'],['plan','Carreira'],['est','Estágios'],['loc','Locais'],['cur','Cursos'],['cv','Currículo'],['av','Avaliação'],['con','Concorrentes'],['nat','Natasha']],cur='dash';
+function start(){$('login').classList.add('hide');$('app').classList.remove('hide');nav();go('dash')}
+var TBM=[['dash','⌂','Início'],['plan','◎','Carreira'],['est','▤','Vagas'],['nat','★','Natasha'],['more','☰','Mais']],MORE=['loc','cur','cv','av','con'];
+function sheet(){$('sheet').classList.toggle('open')}
+function nav(){var e=$('sb');e.textContent='';var h=el('h2',0,'NATASHA ★');e.appendChild(h);
+TB.forEach(function(t){var b=el('button',0,t[1]);b.dataset.t=t[0];b.onclick=function(){go(t[0])};e.appendChild(b)});
+e.appendChild(el('div','sp'));[['Exportar dados',exp],['Importar dados',imp],['Sair',out]].forEach(function(x){var b=el('button',0,x[0]);b.onclick=x[1];e.appendChild(b)});
+var m=$('mb');m.textContent='';TBM.forEach(function(t){var b=el('button');b.dataset.t=t[0];b.appendChild(el('i',0,t[1]));b.appendChild(el('span',0,t[2]));b.onclick=function(){t[0]==='more'?sheet():go(t[0])};m.appendChild(b)});
+var sh=$('sheet');sh.textContent='';MORE.forEach(function(k){var n=TB.filter(function(x){return x[0]===k})[0];var b=el('button',0,n[1]);b.onclick=function(){go(k)};sh.appendChild(b)});[['Exportar',exp],['Importar',imp],['Sair',out]].forEach(function(x){var b=el('button',0,x[0]);b.onclick=function(){sheet();x[1]()};sh.appendChild(b)})}
+function out(){sessionStorage.clear();location.reload()}
+function exp(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='natasha-backup.json';a.click()}
+function imp(){var i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=function(){var r=new FileReader();r.onload=function(){try{D=JSON.parse(r.result);save();go(cur)}catch(e){alert('Arquivo inválido')}};r.readAsText(i.files[0])};i.click()}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function go(t){cur=t;$('sheet').classList.remove('open');var tt=TB.filter(function(x){return x[0]===t})[0];$('abt').textContent=tt?tt[1]:'';[].forEach.call(document.querySelectorAll('[data-t]'),function(b){b.classList.toggle('on',b.dataset.t===t||(b.dataset.t==='more'&&MORE.indexOf(t)>-1))});var m=$('mn');m.textContent='';scrollTo(0,0);({dash:dash,plan:plan,est:lst,loc:lst,cur:lst,con:lst,cv:cv,av:av,nat:nat})[t](m,t)}
+function head(m,t,s){m.appendChild(el('h3',0,t));m.appendChild(el('div','mut',s));}
+function avg(){var v=SK.map(function(k){return D.sk[k]||0});return v.reduce(function(a,b){return a+b},0)/SK.length}
+function tip(){var low=SK.slice().sort(function(a,b){return(D.sk[a]||0)-(D.sk[b]||0)})[0],E=D.lists.est;
+if(!Object.keys(D.sk).length)return 'Comece pela aba Avaliação: sem diagnóstico eu só consigo dar conselho genérico.';
+if(!E.length)return 'Você ainda não cadastrou nenhuma vaga. Pesquise 3 estágios ou programas de aprendizagem em publicidade esta semana.';
+if(!E.some(function(x){return x.s>=1}))return 'Há vagas na lista, mas nenhuma candidatura. Escolha uma e envie hoje: candidatar vale mais que pesquisar.';
+return 'Seu ponto mais baixo é “'+low+'”. Uma ação pequena nele rende mais agora do que polir o que você já faz bem.'}
+function dash(m){head(m,'Olá, '+D.name+' ★','Seu painel de inteligência de carreira');
+var E=D.lists.est,C=D.lists.cur,g=D.goals,gd=g.filter(function(x){return x.done}).length,cd=C.filter(function(x){return x.s==2}).length;
+var g1=el('div','grid');[['Candidaturas',E.filter(function(x){return x.s>=1&&x.s<4}).length],['Entrevistas',E.filter(function(x){return x.s==2}).length],['Cursos concluídos',cd+'/'+C.length],['Nota geral',avg().toFixed(1)+'/10']].forEach(function(s){var c=el('div','card stat');c.appendChild(el('b',0,s[1]));c.appendChild(el('span','mut',s[0]));g1.appendChild(c)});m.appendChild(g1);
+var n=el('div','card nat');n.appendChild(el('b',0,'Natasha ★'));n.appendChild(el('p',0,'Ana, '.replace('Ana',D.name)+tip()));m.appendChild(n);
+var c=el('div','card');c.appendChild(el('b',0,'Metas concluídas: '+gd+'/'+g.length));var b=el('div','bar'),i=el('i');i.style.width=(g.length?gd/g.length*100:0)+'%';b.appendChild(i);c.appendChild(b);m.appendChild(c);
+var p=el('div','card');p.appendChild(el('b',0,'Próximos prazos'));var pr=E.filter(function(x){return x.c&&x.s<3}).sort(function(a,b){return a.c<b.c?-1:1}).slice(0,4);if(!pr.length)p.appendChild(el('div','mut','Nenhum prazo cadastrado.'));pr.forEach(function(x){p.appendChild(el('div','it',x.c.split('-').reverse().join('/')+' · '+x.a+' — '+x.b))});m.appendChild(p);
+var s=el('div','card');s.appendChild(el('b',0,'Suas habilidades'));SK.forEach(function(k){s.appendChild(el('div','mut',k));var b=el('div','bar'),i=el('i');i.style.width=(D.sk[k]||0)*10+'%';b.appendChild(i);s.appendChild(b)});m.appendChild(s)}
+function plan(m){head(m,'Planejamento de carreira','Metas de curto, médio e longo prazo');var c=el('div','card'),r=el('div','row'),t=el('input','f'),h=el('select','f');t.placeholder='Nova meta';['Curto prazo (3 meses)','Médio prazo (1 ano)','Longo prazo (3+ anos)'].forEach(function(x,i){var o=el('option',0,x);o.value=i;h.appendChild(o)});var b=el('button','btn','Adicionar');b.onclick=function(){if(!t.value.trim())return;D.goals.push({t:t.value.trim(),h:+h.value,done:false});save();go('plan')};r.append(t,h,b);c.appendChild(r);m.appendChild(c);
+['Curto prazo (3 meses)','Médio prazo (1 ano)','Longo prazo (3+ anos)'].forEach(function(n,h){var c=el('div','card');c.appendChild(el('b',0,n));var any=0;D.goals.forEach(function(g,i){if(g.h!==h)return;any=1;var d=el('div','it'),k=el('input');k.type='checkbox';k.checked=g.done;k.onchange=function(){g.done=k.checked;save();go('plan')};var tt=el('div','t',g.t);if(g.done)tt.style.textDecoration='line-through';var x=el('button','x','×');x.onclick=function(){D.goals.splice(i,1);save();go('plan')};d.append(k,tt,x);c.appendChild(d)});if(!any)c.appendChild(el('div','mut','Sem metas aqui ainda.'));m.appendChild(c)})}
+function lst(m,k){var C=L[k];head(m,C.t,'Cadastre, acompanhe e toque no status para avançar');var c=el('div','card'),r=el('div','row'),ins=[];C.f.forEach(function(f){var i=el('input','f');i.placeholder=f[1];if(f[2])i.type=f[2];ins.push([f[0],i]);r.appendChild(i)});var b=el('button','btn','Adicionar');b.onclick=function(){var o={s:0};ins.forEach(function(x){o[x[0]]=x[1].value.trim()});if(!o.a)return;D.lists[k].push(o);save();go(k)};r.appendChild(b);c.appendChild(r);m.appendChild(c);
+var l=el('div','card');if(!D.lists[k].length)l.appendChild(el('div','mut','Nada por aqui ainda.'));
+D.lists[k].forEach(function(o,i){var d=el('div','it'),t=el('div','t'),n=el(o.d&&/^https?:\/\//.test(o.d)?'a':'b',0,o.a);if(n.tagName==='A'){n.href=o.d;n.target='_blank';n.rel='noopener'}t.appendChild(n);var sub=[o.b,o.c&&o.c.split('-').reverse().join('/'),!/^https?:\/\//.test(o.d||'')&&o.d].filter(Boolean).join(' · ');if(sub)t.appendChild(el('small',0,sub));
+var s=el('button','tag',C.st[o.s]);s.onclick=function(){o.s=(o.s+1)%C.st.length;save();go(k)};var x=el('button','x','×');x.onclick=function(){D.lists[k].splice(i,1);save();go(k)};d.append(t,s,x);l.appendChild(d)});m.appendChild(l);
+if(k==='est'){var h=el('div','card');h.appendChild(el('b',0,'Onde procurar'));h.appendChild(el('p','mut','Sites de empresas e redes de agências, LinkedIn, CIEE, Nube, Catho e programas de jovem aprendiz. Confirme sempre prazos e requisitos no edital oficial.'));m.appendChild(h)}}
+var TP=[['Cronológico','Experiências da mais recente para a mais antiga. Bom quando há histórico de trabalho.'],['Funcional','Foca em habilidades e projetos. Bom para quem tem pouca experiência.'],['Híbrido (indicado para você)','Resumo, habilidades, projetos e a experiência de aprendiz. Combina estágio, publicidade e portfólio.'],['Criativo','Visual forte, com identidade e portfólio. Ótimo para publicidade, mas mantenha leitura fácil.']];
+function cv(m){head(m,'Currículo','Tipos, modelo editável e impressão em PDF');var g=el('div','tp');TP.forEach(function(t){var c=el('div','card');c.appendChild(el('b',0,t[0]));c.appendChild(el('p','mut',t[1]));g.appendChild(c)});m.appendChild(g);
+var F=[['nome','Nome'],['cargo','Objetivo (ex.: Estágio em Publicidade)'],['contato','Contato (e-mail, telefone, LinkedIn)'],['resumo','Resumo profissional'],['form','Formação'],['exp','Experiência / projetos'],['hab','Habilidades'],['cursos','Cursos']],c=el('div','card'),pv=el('div','cvp');pv.id='cvp';
+var sel=el('select','f');['Vinho (criativo)','Clássico','Minimalista'].forEach(function(x,i){var o=el('option',0,x);o.value=i;sel.appendChild(o)});sel.value=D.cv._t||0;
+function draw(){var t=+sel.value,col=['#9B2461','#222','#555'][t];pv.textContent='';pv.style.setProperty('--c',col);var h=el('div','hd');if(t==0){h.style.background=col;h.style.color='#FCF7E6'}h.appendChild(el('h1',0,D.cv.nome||'Seu nome'));h.appendChild(el('div',0,D.cv.cargo||''));h.appendChild(el('div',0,D.cv.contato||''));pv.appendChild(h);F.slice(3).forEach(function(f){if(D.cv[f[0]]){pv.appendChild(el('h4',0,f[1].split(' /')[0]));pv.appendChild(el('pre',0,D.cv[f[0]]))}})}
+F.forEach(function(f){var i=el(f[0]==='nome'||f[0]==='cargo'||f[0]==='contato'?'input':'textarea','f');i.placeholder=f[1];i.value=D.cv[f[0]]||'';i.oninput=function(){D.cv[f[0]]=i.value;save();draw()};c.appendChild(i)});
+sel.onchange=function(){D.cv._t=sel.value;save();draw()};c.appendChild(sel);var p=el('button','btn','Imprimir / salvar PDF');p.style.marginTop='10px';p.onclick=function(){print()};c.appendChild(p);m.appendChild(c);m.appendChild(pv);draw()}
+function av(m){head(m,'Avaliação','Dê uma nota de 0 a 10 para cada área, com honestidade');var c=el('div','card');SK.forEach(function(k){var r=el('div','rg'),i=el('input');i.type='range';i.min=0;i.max=10;i.value=D.sk[k]||0;var v=el('b',0,i.value);i.oninput=function(){v.textContent=i.value;D.sk[k]=+i.value;save()};r.append(el('span',0,k),i,v);c.appendChild(r)});m.appendChild(c);var b=el('button','btn','Ver diagnóstico');var o=el('div','card nat hide');b.onclick=function(){o.classList.remove('hide');var s=SK.slice().sort(function(a,b){return(D.sk[a]||0)-(D.sk[b]||0)});o.textContent='Nota geral '+avg().toFixed(1)+'/10. Prioridade: '+s.slice(0,3).join(', ')+'. Força: '+s[s.length-1]+'. '+tip()};m.append(b,o)}
+function conc(k){return k}
+async function nat(m){head(m,'Natasha','Conversa estratégica com IA (opcional)');var c=el('div','card');c.appendChild(el('div','mut','Para ativar a IA, cole sua chave da API da Anthropic. Ela fica só neste navegador e o uso é cobrado na sua conta da Anthropic. Sem chave, o app inteiro funciona normalmente.'));var k=el('input','f');k.type='password';k.placeholder='Chave da API (sk-ant-…)';k.value=D.key||'';k.onchange=function(){D.key=k.value.trim();save()};c.appendChild(k);m.appendChild(c);
+var ch=el('div','card'),lg=el('div','chat'),r=el('div','row'),q=el('input','f'),b=el('button','btn','Enviar');q.placeholder='Fale com a Natasha…';
+function dr(){lg.textContent='';D.log.slice(-30).forEach(function(x){lg.appendChild(el('div','m '+x.r,x.c))});lg.scrollTop=1e9}
+async function send(){var v=q.value.trim();if(!v)return;if(!D.key){alert('Cole sua chave da API primeiro.');return}q.value='';D.log.push({r:'u',c:v});var n={r:'n',c:'…'};D.log.push(n);dr();
+var sys='Você é a NATASHA, assistente de inteligência de carreira de '+D.name+', estratégica, discreta e analítica. Fale em português do Brasil, natural e objetivo. Não concorde automaticamente: aponte riscos e oportunidades. Não invente vagas, valores ou prazos; diga o que confirmar em fonte oficial. Dados: metas '+JSON.stringify(D.goals)+'; notas '+JSON.stringify(D.sk)+'; estágios '+JSON.stringify(D.lists.est)+'; cursos '+JSON.stringify(D.lists.cur)+'; concorrentes '+JSON.stringify(D.lists.con)+'. Máx. 180 palavras.';
+var msgs=D.log.slice(-11,-1).map(function(x){return{role:x.r==='u'?'user':'assistant',content:x.c}});
+try{var res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':D.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:600,system:sys,messages:msgs})});var j=await res.json();n.c=j.content?j.content.map(function(x){return x.text||''}).join(''):'Erro: '+(j.error&&j.error.message||res.status)}catch(e){n.c='Não consegui conectar. Verifique a chave e a internet.'}save();dr()}
+b.onclick=send;q.onkeydown=function(e){if(e.key==='Enter')send()};r.append(q,b);ch.append(lg,r);m.appendChild(ch);dr()}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(function(){});
+var ss=sessionStorage.getItem('nat_s');if(ss){U=ss;try{D=JSON.parse(localStorage.getItem(K(U)))}catch(e){}if(D)start()}
+</script></body></html>
